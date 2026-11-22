@@ -1,26 +1,26 @@
-import About from '@/components/pages/home/about';
-import Achievements from '@/components/pages/home/achievements';
-import Experience from '@/components/pages/home/experience';
+import AboutSection from '@/components/pages/home/about';
+import AchievementsSection from '@/components/pages/home/achievements';
+import ExperienceSection from '@/components/pages/home/experience';
 import Footer from '@/components/pages/home/footer';
-import Hero from '@/components/pages/home/hero';
+import HeroSection from '@/components/pages/home/hero';
 import Projects from '@/components/pages/home/projects';
 import Navbar from '@/components/pages/navbar';
 
 export default function Home() {
   return (
-    <div>
+    <main>
       <div className='bg-gradient-primary'>
         <Navbar />
-        <Hero />
+        <HeroSection />
       </div>
       {/* <Transition /> */}
       <Projects />
-      <Achievements />
-      <About />
-      <Experience />
+      <AchievementsSection />
+      <AboutSection />
+      <ExperienceSection />
       <Footer />
       {/* <Hero /> */}
-    </div>
+    </main>
   );
 }
 

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-const About = () => {
+const AboutSection = () => {
   const photos = [
     { src: '/about/banyu-2.jpeg', alt: 'Banyu-2' },
     { src: '/about/banyu-1.jpeg', alt: 'Banyu-1' },
@@ -12,8 +12,8 @@ const About = () => {
   const bornIn = new Date(2008, 12, 4);
   const now = new Date();
   return (
-    <div className='bg-slate-950 text-sky-100' id='about'>
-      <div className='flex-col lg:flex-row flex px-8 gap-8 max-w-7xl mx-auto'>
+    <div className='bg-slate-950 text-sky-100 py-24' id='about'>
+      <div className='container flex flex-col lg:flex-row gap-8'>
         <div className='flex-1 grid grid-cols-2 gap-0.5 rounded overflow-hidden'>
           <div className='relative'>
             <Image
@@ -116,4 +116,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default AboutSection;

@@ -1,7 +1,17 @@
+'use client';
 import { Separator } from '@/components/ui/separator';
+import Timeline from '@mui/lab/Timeline';
+import TimelineItem from '@mui/lab/TimelineItem';
+import TimelineSeparator from '@mui/lab/TimelineSeparator';
+import TimelineConnector from '@mui/lab/TimelineConnector';
+import TimelineContent from '@mui/lab/TimelineContent';
+import TimelineDot from '@mui/lab/TimelineDot';
+import TimelineOppositeContent, {
+  timelineOppositeContentClasses,
+} from '@mui/lab/TimelineOppositeContent';
 import { cn, formatDate } from '@/lib/utils';
 
-type Experience = {
+type ExperienceSection = {
   id: string;
   role: string;
   organization: string;
@@ -21,7 +31,7 @@ type Experience = {
   credentialUrl?: string;
 };
 
-const experiences: Experience[] = [
+const experiences: ExperienceSection[] = [
   {
     id: 'morfotech-internship',
     role: 'Full-Stack Web Developer Intern',
@@ -37,63 +47,93 @@ const experiences: Experience[] = [
     achievements: [],
     credentialUrl: undefined,
   },
+  {
+    id: 'morfotech-intrnship',
+    role: 'Full-Stack Web Developer Intern',
+    organization: 'Morfotech',
+    organizationUrl: 'https://morfotech.id',
+    type: 'internship',
+    location: 'Jakarta, Indonesia',
+    startDate: '2026-12',
+    endDate: '2027-03',
+    description: '',
+    responsibilities: [],
+    technologies: [],
+    achievements: [],
+    credentialUrl: undefined,
+  },
+  {
+    id: 'morfotech-intrnip',
+    role: 'Full-Stack Web Developer Intern',
+    organization: 'Morfotech',
+    organizationUrl: 'https://morfotech.id',
+    type: 'internship',
+    location: 'Jakarta, Indonesia',
+    startDate: '2026-12',
+    endDate: '2027-03',
+    description: '',
+    responsibilities: [],
+    technologies: [],
+    achievements: [],
+    credentialUrl: undefined,
+  },
 ];
 
-const Experience = () => {
+const ExperienceSection = () => {
   return (
-    <div className='bg-slate-950 text-sky-100' id='experience'>
-      <div className='mx-auto max-w-7xl px-8 py-16'>
-        <h2 className='text-center text-6xl font-bold font-display md:text-[9rem]'>
+    <section className='bg-slate-950 text-sky-100 py-24' id='experience'>
+      <div className='container'>
+        <h2 className='text-6xl font-bold font-display md:text-[9rem] leading-38 mb-10'>
           Journey
         </h2>
 
-        <ol className='relative pt-16'>
-          {/* Garis tengah */}
-          <div className='absolute left-4 top-0 h-full w-px bg-sky-800 md:left-1/2' />
-
+        <Timeline
+          position='right'
+          sx={{
+            [`& .${timelineOppositeContentClasses.root}`]: {
+              flex: 0.2,
+            },
+            p: '0',
+          }}
+        >
           {experiences.map((exp, i) => (
-            <li
-              key={exp.id}
-              className='relative grid grid-cols-[2rem_1fr] pb-12 md:grid-cols-[1fr_4rem_1fr]'
-            >
-              <span
-                className={cn(
-                  'absolute left-4 z-10 mt-8 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-slate-950 bg-sky-400',
-                  'md:left-1/2',
-                )}
-              />
-              <div
-                className={cn(
-                  'flex w-full items-center col-start-2 border-y p-5 space-y-2',
-                  i % 2 === 0
-                    ? 'md:col-start-1 md:text-right'
-                    : 'md:col-start-3',
-                )}
+            <TimelineItem key={exp.id} sx={{ pr: '0' }}>
+              <TimelineOppositeContent
+                sx={{
+                  m: 'auto 0',
+                  pl: '0',
+                }}
               >
-                <div className='w-fit text-nowrap'>
-                  <p className='text-sm text-muted-foreground'>
-                    {formatDate(new Date(exp.startDate))} -{' '}
-                    {exp.endDate
-                      ? formatDate(new Date(exp.endDate))
-                      : 'Present'}
-                  </p>
+                <p className='text-sm text-muted-foreground'>
+                  {formatDate(new Date(exp.startDate))} <br />
+                  {exp.endDate ? formatDate(new Date(exp.endDate)) : 'Present'}
+                </p>
+              </TimelineOppositeContent>
+              <TimelineSeparator>
+                <TimelineConnector />
+                <TimelineDot color='primary' />
+                <TimelineConnector />
+              </TimelineSeparator>
+              <TimelineContent sx={{ pr: '0', py: '0', m: 'auto 0', mt: '-1px' }}>
+                <div
+                  className={cn(
+                    'flex w-full items-center col-start-2 border-y p-6 md:p-8 space-y-2',
+                  )}
+                >
+                  <div className='text-nowrap'></div>
+                  <div className='w-full'>
+                    <a href={exp.organizationUrl} className='text-3xl'>
+                      {exp.organization}
+                    </a>
+                    <p className='text-sky-500'>{exp.role}</p>
+                  </div>
                 </div>
-                <div className='w-full '>
-                  <a
-                    href={exp.organizationUrl}
-                    className='text-3xl font-semibold'
-                  >
-                    {exp.organization}
-                  </a>
-                  <p className='text-sky-500 pt-1'>{exp.role}</p>
-                </div>
-              </div>
-            </li>
+              </TimelineContent>
+            </TimelineItem>
           ))}
-        </ol>
-        <p className='md:text-center pt-2'>coming soon</p>
+        </Timeline>
       </div>
-    </div>
+    </section>
   );
 };
-export default Experience;
+export default ExperienceSection;

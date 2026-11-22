@@ -25,8 +25,8 @@ const awards: Award[] = [
 
 const Footer = () => {
   return (
-    <div className='bg-slate-950' id='about'>
-      <div className='grid py-16 gap-6 max-w-7xl '>tes</div>
+    <div className='bg-slate-950 pt-24' id='about'>
+      <div className='grid gap-6 max-w-7xl '>tes</div>
       <div className='bg-linear-to-b from-slate-950 via-30% via-sky-500 to-sky-300  w-full rounded-t-2xl pt-36'>
         <h3 className='font-display text-[26.3em] leading-128 text-sky-950 text-center mx-auto'>
           Banyu

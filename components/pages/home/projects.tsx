@@ -52,20 +52,22 @@ const selectedRepos: Record<number, ModifiedRepo> = {
 
 const Projects = () => {
   return (
-    <div className='50 text-sky-100' id='about'>
-      <div className='grid items-center w-full bg-slate-950 px-6 pt-2 pb-8 gap-24'>
-        <p className='uppercase font-body mx-auto text-sm font-bold'>
-          Explore my project <br />
-          <ChevronDown className='mx-auto' />
-        </p>
-        <h2 className='text-[9rem] leading-none font-display text-center'>
-          selected works
-        </h2>
+    <section className='bg-slate-950 text-sky-100 pb-24' id='about'>
+      <div className='container space-y-10'>
+        <div className='grid pt-2 gap-24'>
+          <p className='uppercase font-body mx-auto text-sm font-bold'>
+            Explore my project <br />
+            <ChevronDown className='mx-auto' />
+          </p>
+          <h2 className='text-[9rem] leading-none font-display text-center'>
+            selected works
+          </h2>
+        </div>
+        <div className='grid gap-8'>
+          <Repos />
+        </div>
       </div>
-      <div className='grid gap-8 bg-slate-950'>
-        <Repos />
-      </div>
-    </div>
+    </section>
   );
 };
 

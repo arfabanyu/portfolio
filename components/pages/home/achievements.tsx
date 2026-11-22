@@ -1,7 +1,7 @@
 import { Separator } from '@/components/ui/separator';
 import { cn, formatDate } from '@/lib/utils';
 
-type Achievements = {
+type AchievementsSection = {
   id: string;
   title: string;
   event: string;
@@ -10,7 +10,7 @@ type Achievements = {
   description: string;
 };
 
-const achievements: Achievements[] = [
+const achievements: AchievementsSection[] = [
   {
     id: 'game-jam-2026',
     title: '3rd Place',
@@ -29,39 +29,43 @@ const achievements: Achievements[] = [
   },
 ];
 
-const Achievements = () => {
+const AchievementsSection = () => {
   return (
-    <div className='bg-slate-950 text-sky-100' id='about'>
-      <div className='grid py-16 px-8 max-w-7xl mx-auto'>
-        <div className='w-full'>
-          <h2 className='font-bold font-display text-[9rem]'>Achievements</h2>
-          <div className='grid grid-cols-2'>
-            <div />
-            <ul className={cn('grid relative w-full pb-40 *:border-b')}>
-              <li />
-              {achievements.map((achievement) => {
-                return (
-                  <li key={achievement.id} className='flex py-6 px-4'>
-                    <p className='text-sm text-muted-foreground pr-8 border-r'>
-                      {formatDate(new Date(achievement.date))
-                        .split(' ')
-                        .map((word, i) => (
-                          <p key={word + '-' + i}>{word}</p>
-                        ))}
-                    </p>
-                    <div className='ml-4 space-y-1'>
-                      <p className='text-sky-500'>{achievement.title}</p>
-                      <p className='text-2xl'>{achievement.event}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+    <section className='bg-slate-950 text-sky-100 py-24' id='about'>
+      <div className='container'>
+        <h2 className='font-bold font-display text-[9rem] leading-32 mb-10'>
+          Achievements
+        </h2>
+        <div className='grid md:grid-cols-2'>
+          <ul className={cn('md:col-start-2 grid relative w-full')}>
+            {achievements.map((achievement) => {
+              return (
+                <li
+                  key={achievement.id}
+                  className='flex p-8 gap-8 border-y -mt-px'
+                >
+                  <p className='text-sm text-muted-foreground'>
+                    {formatDate(new Date(achievement.date))
+                      .split(' ')
+                      .map((word, i) => (
+                        <span className='block' key={word + '-' + i}>
+                          {word}
+                        </span>
+                      ))}
+                  </p>
+                  <Separator orientation='vertical' />
+                  <div className=''>
+                    <p className='text-sky-500'>{achievement.title}</p>
+                    <p className='text-2xl'>{achievement.event}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
-export default Achievements;
+export default AchievementsSection;
