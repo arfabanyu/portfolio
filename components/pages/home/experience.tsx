@@ -63,7 +63,37 @@ const experiences: ExperienceSection[] = [
     credentialUrl: undefined,
   },
   {
-    id: 'morfotech-intrnip',
+    id: 'morfotech-intrn',
+    role: 'Full-Stack Web Developer Intern',
+    organization: 'Morfotech',
+    organizationUrl: 'https://morfotech.id',
+    type: 'internship',
+    location: 'Jakarta, Indonesia',
+    startDate: '2026-12',
+    endDate: '2027-03',
+    description: '',
+    responsibilities: [],
+    technologies: [],
+    achievements: [],
+    credentialUrl: undefined,
+  },
+  {
+    id: 'morfotech-trnip',
+    role: 'Full-Stack Web Developer Intern',
+    organization: 'Morfotech',
+    organizationUrl: 'https://morfotech.id',
+    type: 'internship',
+    location: 'Jakarta, Indonesia',
+    startDate: '2026-12',
+    endDate: '2027-03',
+    description: '',
+    responsibilities: [],
+    technologies: [],
+    achievements: [],
+    credentialUrl: undefined,
+  },
+  {
+    id: 'mortech-intrnip',
     role: 'Full-Stack Web Developer Intern',
     organization: 'Morfotech',
     organizationUrl: 'https://morfotech.id',
@@ -114,7 +144,15 @@ const ExperienceSection = () => {
                 <TimelineDot color='primary' />
                 <TimelineConnector />
               </TimelineSeparator>
-              <TimelineContent sx={{ pr: '0', py: '0', m: 'auto 0', mt: '-1px' }}>
+              <TimelineContent
+                sx={{
+                  pr: '0',
+                  pt: i === 0 ? '2rem' : '0',
+                  pb: '0',
+                  m: 'auto 0',
+                  mt: '-1px',
+                }}
+              >
                 <div
                   className={cn(
                     'flex w-full items-center col-start-2 border-y p-6 md:p-8 space-y-2',
@@ -131,6 +169,28 @@ const ExperienceSection = () => {
               </TimelineContent>
             </TimelineItem>
           ))}
+          <TimelineItem sx={{ pr: '0' }}>
+            <TimelineOppositeContent
+              sx={{
+                m: 'auto 0',
+                pl: '0',
+              }}
+            >
+              <p className='text-sm text-muted-foreground'>coming soon</p>
+            </TimelineOppositeContent>
+            <TimelineSeparator>
+              <TimelineConnector />
+              <TimelineDot color='primary' />
+              <TimelineConnector />
+            </TimelineSeparator>
+            <TimelineContent
+              sx={{
+                pr: '0',
+                m: 'auto 0',
+              }}
+            >
+            </TimelineContent>
+          </TimelineItem>
         </Timeline>
       </div>
     </section>
