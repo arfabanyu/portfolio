@@ -14,7 +14,7 @@ const AboutSection = () => {
   return (
     <div className='bg-slate-950 text-sky-100 py-24' id='about'>
       <div className='container '>
-        <h2 className='text-[9rem] leading-32 mb-10 font-display my-auto '>
+        <h2 className='text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-10 font-display my-auto '>
           <span>a</span>
           <span>b</span>
           <span>o</span>
@@ -24,15 +24,15 @@ const AboutSection = () => {
           <span>m</span>
           <span>e</span>
         </h2>
-        <div className='flex gap-8'>
-          <div className='grid grid-cols-2 gap-3 overflow-hidden h-96 aspect-square w-full'>
+        <div className='flex flex-col md:flex-row gap-8'>
+          <div className='grid grid-cols-2 gap-3 overflow-hidden md:h-96 aspect-square w-full'>
             <div className='relative'>
               <Image
                 src={photos[0].src}
                 alt={photos[0].alt}
                 fill
                 sizes='(max-width: 768px) 100vw, 50vw'
-                className='object-cover grayscale rounded-lg hover:grayscale-0 transition-all'
+                className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
               />
             </div>
             {/* Bagian atas */}
@@ -44,7 +44,7 @@ const AboutSection = () => {
                   alt={photos[1].alt}
                   fill
                   sizes='(max-width: 768px) 60vw, 35vw'
-                  className='object-cover grayscale rounded-lg hover:grayscale-0 transition-all'
+                  className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
                 />
               </div>
 
@@ -57,7 +57,7 @@ const AboutSection = () => {
                     alt={photos[2].alt}
                     fill
                     sizes='(max-width: 768px) 38vw, 20vw'
-                    className='object-cover grayscale rounded-lg hover:grayscale-0 transition-all'
+                    className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
                   />
                 </div>
 
@@ -69,7 +69,7 @@ const AboutSection = () => {
                       alt={photos[3].alt}
                       fill
                       sizes='(max-width: 768px) 19vw, 10vw'
-                      className='object-cover grayscale rounded-lg hover:grayscale-0 transition-allobject-top'
+                      className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-allobject-top'
                     />
                   </div>
 
@@ -79,7 +79,7 @@ const AboutSection = () => {
                       alt={photos[4].alt}
                       fill
                       sizes='(max-width: 768px) 19vw, 10vw'
-                      className='object-cover grayscale rounded-lg hover:grayscale-0 transition-all'
+                      className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
                     />
                   </div>
                 </div>
@@ -115,7 +115,7 @@ const AboutSection = () => {
                 </strong>
                 .
               </p>
-              <div className='grid grid-cols-2 gap-8'>
+              <div className='grid md:grid-cols-2 gap-8'>
                 <p className='text-sm max-w-sm leading-relaxed'>
                   I enjoy exploring how things work, understanding the logic
                   behind them, and figuring out different ways to solve

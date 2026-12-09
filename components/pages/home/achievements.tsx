@@ -33,8 +33,9 @@ const AchievementsSection = () => {
   return (
     <section className='bg-slate-950 text-sky-100 py-24' id='about'>
       <div className='container'>
-        <h2 className='font-bold font-display text-[9rem] leading-32 mb-10'>
-          Achievements
+        <h2 className='font-bold font-display text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-10'>
+          <span className='md:hidden'>Awards</span>
+          <span className='hidden md:block'>Achievements</span>
         </h2>
         <div className='grid md:grid-cols-2'>
           <ul className={cn('md:col-start-2 grid relative w-full')}>

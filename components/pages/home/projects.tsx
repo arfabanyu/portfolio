@@ -59,7 +59,7 @@ const Projects = () => {
             Explore my project <br />
             <ChevronDown className='mx-auto' />
           </p>
-          <h2 className='text-[9rem] leading-none font-display text-center'>
+          <h2 className='text-[clamp(3.5rem,10vw,10rem)] leading-none font-display text-center'>
             selected works
           </h2>
         </div>

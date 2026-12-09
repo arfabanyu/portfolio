@@ -22,10 +22,10 @@ const Footer = () => {
     <footer className='relative bg-slate-950 pt-24 overflow-hidden' id='footer'>
       <div className='container pb-24'>
         <div className='grid w-fit mx-auto text-sky-50'>
-          <p className='text-9xl font-display'>Let&apos;s Talk</p>
+          <p className='text-6xl md:text-9xl font-display'>Let&apos;s Talk</p>
           <div
             className={cn(
-              'flex justify-between',
+              'flex flex-col md:flex-row justify-between',
               'max-w-7xl mx-auto mt-4 w-full h-fit px-8',
             )}
           >
@@ -36,7 +36,7 @@ const Footer = () => {
                   href={item.href}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className=''
+                  className='mx-auto'
                 >
                   <Button
                     variant={'link'}
