@@ -63,7 +63,7 @@ const Projects = () => {
             selected works
           </h2>
         </div>
-        <div className='grid gap-8'>
+        <div className='grid gap-6 md:gap-8'>
           <Repos />
         </div>
       </div>

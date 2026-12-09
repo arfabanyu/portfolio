@@ -33,7 +33,7 @@ const AwardsSection = () => {
   return (
     <section className='bg-slate-950 text-sky-100 py-24' id='awards'>
       <div className='container'>
-        <h2 className='font-bold font-display text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-10'>
+        <h2 className='font-bold font-display text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10'>
           <span className='md:hidden'>Awards</span>
           <span className='hidden md:block'>Achievements</span>
         </h2>
@@ -43,7 +43,7 @@ const AwardsSection = () => {
               return (
                 <li
                   key={achievement.id}
-                  className='flex p-8 gap-8 border-y -mt-px'
+                  className='flex p-6 md:p-8 gap-6 md:gap-8 border-y -mt-px'
                 >
                   <p className='text-sm text-muted-foreground'>
                     {formatDate(new Date(achievement.date))

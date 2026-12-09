@@ -14,7 +14,7 @@ const AboutSection = () => {
   return (
     <div className='bg-slate-950 text-sky-100 py-24' id='about'>
       <div className='container '>
-        <h2 className='text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-10 font-display my-auto '>
+        <h2 className='text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10 font-display my-auto '>
           <span>a</span>
           <span>b</span>
           <span>o</span>
@@ -24,7 +24,7 @@ const AboutSection = () => {
           <span>m</span>
           <span>e</span>
         </h2>
-        <div className='flex flex-col md:flex-row gap-8'>
+        <div className='flex flex-col md:flex-row gap-6 md:gap-8'>
           <div className='grid grid-cols-2 gap-3 overflow-hidden md:h-96 aspect-square w-full'>
             <div className='relative'>
               <Image
@@ -89,7 +89,7 @@ const AboutSection = () => {
             {/* Foto bawah */}
           </div>
           <div className='w-full'>
-            <div className='space-y-8 gap-8 tracking-wide text-muted-foreground text-justify'>
+            <div className='space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide text-muted-foreground text-justify'>
               <p className='md:text-2xl max-w-2xl'>
                 Hi! I&apos;m{' '}
                 <strong className='text-sky-100 font-semibold'>Banyu</strong>, a{' '}

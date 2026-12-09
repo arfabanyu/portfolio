@@ -5,12 +5,12 @@ import { ArrowUpRight } from 'lucide-react';
 const Footer = () => {
   return (
     <footer
-      className='relative h-screen grid place-content-end bg-slate-950 pt-24 overflow-hidden isolate bg-linear-to-b from-sky-500 to-sky-300 text-sky-950'
+      className='relative h-screen grid place-content-end bg-slate-950 pt-24 overflow-hidden isolate bg-linear-to-b from-slate-950 via-25% via-sky-500 to-sky-300  text-sky-950'
       id='footer'
     >
       <div className='container pb-24 md:pb-0 z-10'>
         <div className='grid w-fit mx-auto '>
-          <p className='text-6xl md:text-9xl text-sky-50 font-display'>
+          <p className='text-7xl md:text-9xl text-sky-50 font-display'>
             Let&apos;s Talk
           </p>
           <div className='grid w-full md:px-8 mt-4 h-fit justify-end md:justify-center'>

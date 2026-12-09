@@ -112,7 +112,7 @@ const ExperienceSection = () => {
   return (
     <section className='bg-slate-950 text-sky-100 py-24' id='experience'>
       <div className='container'>
-        <h2 className='text-6xl font-bold font-display md:text-[clamp(3.5rem,10vw,10rem)] leading-38 mb-10'>
+        <h2 className='text-6xl font-bold font-display md:text-[clamp(3.5rem,10vw,10rem)] leading-38 md:mb-10'>
           Journey
         </h2>
 
