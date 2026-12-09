@@ -21,11 +21,11 @@ const Navbar = () => {
   return (
     <div
       className={cn(
-        'w-fit rounded-4xl fixed top-0 left-1/2 -translate-x-1/2 z-10 text-sky-950',
-        'transition-all mx-auto p-4 md:p-6',
+        'w-fit rounded-xl fixed top-0 left-1/2 -translate-x-1/2 z-10 text-sky-950',
+        'transition-all duration-500 mx-auto p-6 md:p-8',
         'bg-transparent border border-sky-950/0',
         scrollY > 0 &&
-          'bg-sky-900/75 p-4 md:p-6 mt-8 backdrop-blur border-sky-900 text-white',
+          'bg-sky-900/75 p-2 md:p-4 mt-8 backdrop-blur border-sky-900 text-white',
       )}
     >
       <div className={cn('flex gap-3', 'max-w-7xl w-fit', 'mx-auto')}>
