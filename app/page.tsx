@@ -1,5 +1,5 @@
 import AboutSection from '@/components/pages/home/about';
-import AchievementsSection from '@/components/pages/home/achievements';
+import AwardsSection from '@/components/pages/home/awards';
 import ExperienceSection from '@/components/pages/home/experience';
 import Footer from '@/components/pages/home/footer';
 import HeroSection from '@/components/pages/home/hero';
@@ -13,7 +13,7 @@ export default function Home() {
       <HeroSection />
       {/* <Transition /> */}
       <Projects />
-      <AchievementsSection />
+      <AwardsSection />
       <AboutSection />
       <ExperienceSection />
       <Footer />

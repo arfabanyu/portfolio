@@ -1,13 +1,9 @@
 import { Button } from '@/components/ui/button';
 import { socialMediaData } from '@/data/social-media';
 import { cn } from '@/lib/utils';
+import { ArrowUpRight } from 'lucide-react';
 
 const HeroSection = () => {
-  const githubProfileData = [
-    { total: 31, dataText: 'Repositories', padding: 'pl-0' },
-    { total: 421, dataText: 'Contributions', padding: 'pl-4' },
-    { total: 1200, dataText: 'Commits', padding: 'pl-12' },
-  ];
   return (
     <section
       className='pb-24 bg-gradient-primary pt-24 md:pt-32 h-[calc(100vh-3.5rem)]'
@@ -53,10 +49,10 @@ const HeroSection = () => {
                 >
                   <Button
                     variant={'link'}
-                    className={'font-body px-0 h-fit text-sky-950'}
+                    className={'font-body px-0 h-fit text-sky-950 text-lg'}
                   >
-                    <item.icon />
-                    {item.text}
+                    {/* <item.icon /> */}
+                    {item.text} <ArrowUpRight />
                   </Button>
                 </a>
               );

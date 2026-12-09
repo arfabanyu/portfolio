@@ -52,7 +52,7 @@ const selectedRepos: Record<number, ModifiedRepo> = {
 
 const Projects = () => {
   return (
-    <section className='bg-slate-950 text-sky-100 pb-24' id='about'>
+    <section className='bg-slate-950 text-sky-100 pb-24' id='projects'>
       <div className='container space-y-10'>
         <div className='grid pt-2 gap-24'>
           <p className='uppercase font-body mx-auto text-sm font-bold'>
@@ -161,28 +161,24 @@ const Repos = () => {
             ? 'Present'
             : formatDate(new Date(project.date.ended));
           return (
-            <div key={i} className=' px-8 relative bg-slate-950'>
-              <div className='grid grid-cols-3 gap-8 max-w-7xl px-8 mx-auto'>
-                <div className='text-right'>
-                  <h3 className='text-lg font-semibold'>
-                    {project.displayName}
-                  </h3>
-                  <p className='text-gray-400 max-w-xl'>
-                    {project.category},{' '}
-                    {projectStarted === projectEnded
-                      ? projectStarted
-                      : `${projectStarted} - ${projectEnded}`}
-                  </p>
-                </div>
-                <div>
-                  <div className='aspect-video bg-white' />
-                </div>
-                <div>
-                  <p>
-                    {project.description ??
-                      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt asperiores vel, inventore eum assumenda, optio eius, voluptatum debitis quo minus dignissimos dolore! Et nesciunt mollitia, quidem impedit quisquam assumenda ex.'}
-                  </p>
-                </div>
+            <div key={i} className='grid md:grid-cols-3 gap-6 md:gap-8 mx-auto'>
+              <div className='md:text-right'>
+                <h3 className='text-lg font-semibold'>{project.displayName}</h3>
+                <p className='text-gray-400 max-w-xl'>
+                  {project.category},{' '}
+                  {projectStarted === projectEnded
+                    ? projectStarted
+                    : `${projectStarted} - ${projectEnded}`}
+                </p>
+              </div>
+              <div>
+                <div className='aspect-video bg-white' />
+              </div>
+              <div>
+                <p>
+                  {project.description ??
+                    'Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt asperiores vel, inventore eum assumenda, optio eius, voluptatum debitis quo minus dignissimos dolore! Et nesciunt mollitia, quidem impedit quisquam assumenda ex.'}
+                </p>
               </div>
             </div>
           );

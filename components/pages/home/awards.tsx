@@ -1,7 +1,7 @@
 import { Separator } from '@/components/ui/separator';
 import { cn, formatDate } from '@/lib/utils';
 
-type AchievementsSection = {
+type AwardsSection = {
   id: string;
   title: string;
   event: string;
@@ -10,7 +10,7 @@ type AchievementsSection = {
   description: string;
 };
 
-const achievements: AchievementsSection[] = [
+const achievements: AwardsSection[] = [
   {
     id: 'game-jam-2026',
     title: '3rd Place',
@@ -29,9 +29,9 @@ const achievements: AchievementsSection[] = [
   },
 ];
 
-const AchievementsSection = () => {
+const AwardsSection = () => {
   return (
-    <section className='bg-slate-950 text-sky-100 py-24' id='about'>
+    <section className='bg-slate-950 text-sky-100 py-24' id='awards'>
       <div className='container'>
         <h2 className='font-bold font-display text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-10'>
           <span className='md:hidden'>Awards</span>
@@ -69,4 +69,4 @@ const AchievementsSection = () => {
   );
 };
 
-export default AchievementsSection;
+export default AwardsSection;

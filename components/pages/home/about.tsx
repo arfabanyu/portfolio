@@ -90,7 +90,7 @@ const AboutSection = () => {
           </div>
           <div className='w-full'>
             <div className='space-y-8 gap-8 tracking-wide text-muted-foreground text-justify'>
-              <p className='text-2xl max-w-2xl'>
+              <p className='md:text-2xl max-w-2xl'>
                 Hi! I&apos;m{' '}
                 <strong className='text-sky-100 font-semibold'>Banyu</strong>, a{' '}
                 {now.getFullYear() - bornIn.getFullYear()}-year-old student from
