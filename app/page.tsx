@@ -9,10 +9,8 @@ import Navbar from '@/components/pages/navbar';
 export default function Home() {
   return (
     <main>
-      <div className='bg-gradient-primary'>
-        <Navbar />
-        <HeroSection />
-      </div>
+      <Navbar />
+      <HeroSection />
       {/* <Transition /> */}
       <Projects />
       <AchievementsSection />
