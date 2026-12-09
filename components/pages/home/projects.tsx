@@ -89,7 +89,7 @@ const Repos = () => {
 
         // 1. Fetch halaman pertama
         const firstRes = await fetch(
-          `${process.env.NEXT_PUBLIC_GITBUB_API_BASE_URL}/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator&page=1`,
+          `${process.env.NEXT_PUBLIC_GITHUB_API_BASE_URL}/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator&page=1`,
           {
             headers,
             signal: controller.signal,
@@ -116,7 +116,7 @@ const Repos = () => {
         for (let page = 2; page <= lastPage; page++) {
           pagePromises.push(
             fetch(
-              `${process.env.NEXT_PUBLIC_GITBUB_API_BASE_URL}/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator&page=${page}`,
+              `${process.env.NEXT_PUBLIC_GITHUB_API_BASE_URL}/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator&page=${page}`,
               {
                 headers,
                 signal: controller.signal,
