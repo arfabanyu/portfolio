@@ -1,34 +1,6 @@
 import { Button } from '@/components/ui/button';
-import { accentText, cn } from '@/lib/utils';
-import { Mail } from 'lucide-react';
-import {
-  IconBrandGithub,
-  IconBrandInstagram,
-  IconBrandLinkedin,
-} from '@tabler/icons-react';
-
-const socialMedia = [
-  {
-    href: 'mailto:banyuarfa1122@gmail.com',
-    icon: Mail,
-    text: 'EMAIL',
-  },
-  {
-    href: 'https://github.com/arfabanyu',
-    icon: IconBrandGithub,
-    text: 'GITHUB',
-  },
-  {
-    href: 'https://instagram.com/arfabanyu',
-    icon: IconBrandInstagram,
-    text: 'INSTAGRAM',
-  },
-  {
-    href: 'https://linkedin.com/in/arfabanyusantoro',
-    icon: IconBrandLinkedin,
-    text: 'LINKEDIN',
-  },
-];
+import { socialMediaData } from '@/data/social-media';
+import { cn } from '@/lib/utils';
 
 const HeroSection = () => {
   const githubProfileData = [
@@ -37,7 +9,7 @@ const HeroSection = () => {
     { total: 1200, dataText: 'Commits', padding: 'pl-12' },
   ];
   return (
-    <section className='pb-24' id='hero'>
+    <section className='pb-24 bg-gradient-primary pt-24' id='hero'>
       <div className={cn('grid gap-6', 'container')}>
         <div className=''>
           <p className='font-display text-3xl'>
@@ -62,7 +34,7 @@ const HeroSection = () => {
           <div
             className={cn('grid grid-cols-2 gap-x-4', 'max-w-7xl w-fit h-fit')}
           >
-            {socialMedia.map((item, i) => {
+            {socialMediaData.map((item, i) => {
               return (
                 <a
                   key={'link-' + i}
