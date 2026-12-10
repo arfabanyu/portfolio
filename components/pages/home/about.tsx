@@ -123,7 +123,7 @@ const AboutSection = () => {
                   holes, exploring concepts or topics that I initially knew very
                   little about.
                 </p>
-                <p className='text-sm max-w-sm leading-relaxed'>
+                <p className='text-xs md:text-sm max-w-sm leading-relaxed'>
                   Outside of programming, I enjoy drawing, watching anime,
                   reading manwha, playing games, and more. I also find myself
                   interested in topics beyond technology, from psychology and

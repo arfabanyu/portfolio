@@ -17,7 +17,7 @@ const Navbar = () => {
     <div
       className={cn(
         'w-fit rounded-xl fixed top-0 left-1/2 -translate-x-1/2 z-50 text-sky-950',
-        'transition-all duration-500 mx-auto p-2 md:p-4 mt-4',
+        'transition-all md:duration-500 mx-auto p-2 md:p-4 mt-4',
         'bg-transparent border border-sky-950/0',
         scrollY > 50 &&
           'bg-sky-900/75 backdrop-blur border-sky-900 text-white',
