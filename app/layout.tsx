@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { ReactLenis } from 'lenis/react';
 import { Onest, Instrument_Serif, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css';
+import 'lenis/dist/lenis.css';
 import { cn } from '@/lib/utils';
 
 const fontBody = Onest({
@@ -40,7 +42,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         'dark',
       )}
     >
-      <body className='min-h-full flex flex-col'>{children}</body>
+      <ReactLenis root>
+        <body className='min-h-full flex flex-col'>{children}</body>
+      </ReactLenis>
     </html>
   );
 }

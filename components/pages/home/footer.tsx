@@ -9,7 +9,7 @@ const Footer = () => {
       id='footer'
     >
       <div className='container pb-24 md:pb-0 z-10'>
-        <div className='grid w-fit mx-auto '>
+        <div className='grid grid-cols-2 md:grid-cols-1 w-fit mx-auto '>
           <p className='text-7xl md:text-9xl text-sky-50 font-display'>
             Let&apos;s Talk
           </p>

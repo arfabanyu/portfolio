@@ -2,30 +2,25 @@
 import { Button } from '@/components/ui/button';
 import { navbarLinks } from '@/data/navbar';
 import { cn } from '@/lib/utils';
+import { useLenis } from 'lenis/react';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 const Navbar = () => {
   const [scrollY, setScrollY] = useState(0);
-  useEffect(() => {
-    function handleScroll() {
-      setScrollY(window.scrollY);
-    }
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-  console.log(scrollY);
+
+  useLenis((lenis) => {
+    setScrollY(lenis.scroll);
+  });
+
   return (
     <div
       className={cn(
         'w-fit rounded-xl fixed top-0 left-1/2 -translate-x-1/2 z-50 text-sky-950',
-        'transition-all duration-500 mx-auto p-6 md:p-8',
+        'transition-all duration-500 mx-auto p-2 md:p-4 mt-4',
         'bg-transparent border border-sky-950/0',
-        scrollY > 0 &&
-          'bg-sky-900/75 p-2 md:p-4 mt-4 md:mt-8 backdrop-blur border-sky-900 text-white',
+        scrollY > 50 &&
+          'bg-sky-900/75 backdrop-blur border-sky-900 text-white',
       )}
     >
       <div className={cn('flex gap-1 md:gap-3', 'max-w-7xl w-fit', 'mx-auto')}>

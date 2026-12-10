@@ -1,0 +1,78 @@
+import { Award } from '@/types/award.type';
+
+export const awards: Award[] = [
+  {
+    id: 'game-jam-2026',
+    title: '3rd Place',
+    event: 'Haven Club Jakarta Game Jam',
+    level: 'province',
+    date: '2026-11',
+    category: 'Competition',
+    description:
+      'Developed a relaxing fishing game using Godot and GDScript in a collaborative game development competition.',
+  },
+  {
+    id: 'jia-2026',
+    title: 'Top 3',
+    event: 'Jakarta Innovation Awards 2026',
+    level: 'province',
+    date: '2026-08',
+    category: 'Competition',
+    description:
+      'Recognized for developing Studemon, a student development management platform for SMKN 1 Jakarta.',
+  },
+  {
+    id: 'lks-web-2026-dki',
+    title: '1st Honorable Mention',
+    event: 'LKS Web Technology Province Level',
+    level: 'province',
+    date: '2026-05',
+    category: 'Competition',
+    description: '',
+  },
+  {
+    id: 'lks-web-2026-jakpus',
+    title: '1st Place',
+    event: 'LKS Web Technology City Level',
+    level: 'city',
+    date: '2026-04',
+    category: 'Competition',
+    description: '',
+  },
+  {
+    id: 'uta45-2025',
+    title: '1st Place',
+    event: "Cerdas Cermat UTA'45",
+    level: 'province',
+    date: '2025-10',
+    category: 'Competition',
+    description: '',
+  },
+  {
+    id: 'dicoding-2025',
+    title: 'Distinction Graduate',
+    event: 'Dicoding Coding Camp Powered By DBS Foundation',
+    level: 'national',
+    date: '2025-04',
+    category: 'Certification',
+    description: '',
+  },
+  {
+    id: 'micro-influencer-2024',
+    title: 'Grand Finalist',
+    event: 'Micro Influencer Competition Gerakan Sekolah Sehat 2024',
+    level: 'national',
+    date: '2024-08',
+    category: 'Competition',
+    description: '',
+  },
+  {
+    id: 'airlangga-youth-english-competition-2024',
+    title: 'Participant',
+    event: 'Airlangga Youth English Speech Competition',
+    level: 'national',
+    date: '2024-07',
+    category: 'Competition',
+    description: '',
+  },
+];

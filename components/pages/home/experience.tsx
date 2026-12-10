@@ -10,7 +10,7 @@ import TimelineOppositeContent, {
 } from '@mui/lab/TimelineOppositeContent';
 import { cn, formatDate } from '@/lib/utils';
 
-type ExperienceSection = {
+type Experience = {
   id: string;
   role: string;
   organization: string;
@@ -22,15 +22,33 @@ type ExperienceSection = {
   startDate: string;
   endDate: string | null;
   description: string;
-
-  responsibilities: string[];
-  technologies?: string[];
-  achievements?: string[];
-
-  credentialUrl?: string;
 };
 
-const experiences: ExperienceSection[] = [
+const experiences: Experience[] = [
+  {
+    id: 'osis-smkn1-tik-member',
+    role: 'OSIS TIK Member',
+    organization: 'OSIS SMKN 1 Jakarta',
+    organizationUrl: 'https://osismpk.smkn1jakarta.sch.id',
+    type: 'organization',
+    location: 'Jakarta, Indonesia',
+    startDate: '2025-01',
+    endDate: '2025-08',
+    description:
+      'Contributed to student organization activities, school events, and collaborative initiatives.',
+  },
+  {
+    id: 'osis-smkn1-tik-leader',
+    role: 'OSIS TIK Leader',
+    organization: 'OSIS SMKN 1 Jakarta',
+    organizationUrl: 'https://osismpk.smkn1jakarta.sch.id',
+    type: 'organization',
+    location: 'Jakarta, Indonesia',
+    startDate: '2025-08',
+    endDate: '2026-08',
+    description:
+      'Contributed to student organization activities, school events, and collaborative initiatives.',
+  },
   {
     id: 'morfotech-internship',
     role: 'Full-Stack Web Developer Intern',
@@ -40,75 +58,12 @@ const experiences: ExperienceSection[] = [
     location: 'Jakarta, Indonesia',
     startDate: '2026-12',
     endDate: '2027-03',
-    description: '',
-    responsibilities: [],
-    technologies: [],
-    achievements: [],
-    credentialUrl: undefined,
-  },
-  {
-    id: 'morfotech-intrnship',
-    role: 'Full-Stack Web Developer Intern',
-    organization: 'Morfotech',
-    organizationUrl: 'https://morfotech.id',
-    type: 'internship',
-    location: 'Jakarta, Indonesia',
-    startDate: '2026-12',
-    endDate: '2027-03',
-    description: '',
-    responsibilities: [],
-    technologies: [],
-    achievements: [],
-    credentialUrl: undefined,
-  },
-  {
-    id: 'morfotech-intrn',
-    role: 'Full-Stack Web Developer Intern',
-    organization: 'Morfotech',
-    organizationUrl: 'https://morfotech.id',
-    type: 'internship',
-    location: 'Jakarta, Indonesia',
-    startDate: '2026-12',
-    endDate: '2027-03',
-    description: '',
-    responsibilities: [],
-    technologies: [],
-    achievements: [],
-    credentialUrl: undefined,
-  },
-  {
-    id: 'morfotech-trnip',
-    role: 'Full-Stack Web Developer Intern',
-    organization: 'Morfotech',
-    organizationUrl: 'https://morfotech.id',
-    type: 'internship',
-    location: 'Jakarta, Indonesia',
-    startDate: '2026-12',
-    endDate: '2027-03',
-    description: '',
-    responsibilities: [],
-    technologies: [],
-    achievements: [],
-    credentialUrl: undefined,
-  },
-  {
-    id: 'mortech-intrnip',
-    role: 'Full-Stack Web Developer Intern',
-    organization: 'Morfotech',
-    organizationUrl: 'https://morfotech.id',
-    type: 'internship',
-    location: 'Jakarta, Indonesia',
-    startDate: '2026-12',
-    endDate: '2027-03',
-    description: '',
-    responsibilities: [],
-    technologies: [],
-    achievements: [],
-    credentialUrl: undefined,
+    description:
+      'Working on full-stack web development, collaborating with UI/UX and QA team members to build and maintain software solutions.',
   },
 ];
 
-const ExperienceSection = () => {
+const Experience = () => {
   return (
     <section className='bg-slate-950 text-sky-100 py-24' id='experience'>
       <div className='container'>
@@ -159,7 +114,7 @@ const ExperienceSection = () => {
                 >
                   <div className='text-nowrap'></div>
                   <div className='w-full'>
-                    <a href={exp.organizationUrl} className='text-3xl'>
+                    <a href={exp.organizationUrl} className='md:text-2xl'>
                       {exp.organization}
                     </a>
                     <p className='text-sky-500'>{exp.role}</p>
@@ -175,7 +130,9 @@ const ExperienceSection = () => {
                 pl: '0',
               }}
             >
-              <p className='text-sm text-muted-foreground'>coming soon</p>
+              <p className='text-sm text-muted-foreground'>
+                <span className='hidden md:inline'>coming</span> soon
+              </p>
             </TimelineOppositeContent>
             <TimelineSeparator>
               <TimelineConnector />
@@ -194,4 +151,4 @@ const ExperienceSection = () => {
     </section>
   );
 };
-export default ExperienceSection;
+export default Experience;
