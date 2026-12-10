@@ -1,4 +1,4 @@
-import { Award } from '@/types/award.type';
+import { Award } from '@/types/award.types';
 
 export const awards: Award[] = [
   {
