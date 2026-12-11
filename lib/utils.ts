@@ -1,4 +1,3 @@
-import { rejects } from 'assert';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -15,7 +14,7 @@ export function accentText() {
 }
 
 export function getRepos() {
-  return new Promise(async (resolve, rejects) => {
+  return new Promise(async (resolve) => {
     const res = await fetch(
       'https://api.github.com/users/arfabanyu/repos?per_page=100&sort=pushed&visibility=public',
       {
@@ -35,3 +34,41 @@ export const formatDate = (date: Date) =>
     month: 'short',
     year: 'numeric',
   }).format(date);
+
+export const formatDateRange = (
+  started: string,
+  ended?: string,
+  isOnGoing = false,
+) => {
+  const startDate = new Date(`${started}-01T00:00:00+07:00`);
+  const endDate = ended ? new Date(`${ended}-01T00:00:00+07:00`) : undefined;
+
+  const monthFormatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Jakarta',
+    month: 'short',
+  });
+
+  const startMonth = monthFormatter.format(startDate);
+  const startYear = startDate.getFullYear();
+
+  if (isOnGoing) {
+    return `${startMonth} ${startYear} - Present`;
+  }
+
+  if (!endDate) {
+    return formatDate(startDate);
+  }
+
+  const endMonth = monthFormatter.format(endDate);
+  const endYear = endDate.getFullYear();
+
+  if (startYear === endYear && startDate.getMonth() === endDate.getMonth()) {
+    return `${startMonth} ${startYear}`;
+  }
+
+  if (startYear === endYear) {
+    return `${startMonth} - ${endMonth} ${endYear}`;
+  }
+
+  return `${startMonth} ${startYear} - ${endMonth} ${endYear}`;
+};

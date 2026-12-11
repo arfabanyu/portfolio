@@ -1,54 +1,8 @@
 'use client';
-import { formatDate } from '@/lib/utils';
+import { formatDateRange } from '@/lib/utils';
+import { Repo } from '@/types/repo.types';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
-
-type Repo = {
-  id: number;
-  name: string;
-  description: string;
-  html_url: string;
-  has_pages: boolean;
-  homepage: string;
-  language: string[];
-  stargazers_count: number;
-  updated_at: string;
-} & ModifiedRepo;
-
-type ModifiedRepo = {
-  displayName: string;
-  category: string;
-  videoSrc: string;
-  isOnGoing: boolean;
-  date: {
-    // MM-DD-YYYY
-    started: string;
-    ended: string;
-  };
-};
-
-const selectedRepos: Record<number, ModifiedRepo> = {
-  1015474777: {
-    displayName: 'Studemon',
-    category: 'Web app',
-    videoSrc: '',
-    isOnGoing: true,
-    date: {
-      started: '07-07-2025',
-      ended: '',
-    },
-  },
-  1457621743: {
-    displayName: 'Re:lele',
-    category: 'Game web',
-    videoSrc: '',
-    isOnGoing: false,
-    date: {
-      started: '11-14-2026',
-      ended: '11-15-2026',
-    },
-  },
-};
 
 const Projects = () => {
   return (
@@ -73,70 +27,26 @@ const Projects = () => {
 
 const Repos = () => {
   const [repos, setRepos] = useState<Repo[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>('');
-  console.log(repos);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
+
     async function getRepos() {
-      const headers = {
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_GITHUB_PERSONAL_ACCESS_TOKEN}`,
-        Accept: 'application/vnd.github+json',
-      };
       try {
-        setLoading(true);
+        const response = await fetch('/api/github/repos', {
+          signal: controller.signal,
+        });
 
-        // 1. Fetch halaman pertama
-        const firstRes = await fetch(
-          `${process.env.NEXT_PUBLIC_GITHUB_API_BASE_URL}/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator&page=1`,
-          {
-            headers,
-            signal: controller.signal,
-          },
-        );
-        if (!firstRes.ok) throw new Error(`Error ${firstRes.status}`);
-
-        const firstPageData = await firstRes.json();
-
-        // 2. Cek total halaman dari header Link
-        const linkHeader = firstRes.headers.get('link');
-        const lastPageMatch =
-          linkHeader && linkHeader.match(/page=(\d+)>; rel="last"/);
-
-        if (!lastPageMatch) {
-          setRepos(firstPageData);
-          return;
+        if (!response.ok) {
+          throw new Error(`Error ${response.status}`);
         }
 
-        const lastPage = parseInt(lastPageMatch[1], 10);
-
-        // 3. Fetch sisa halaman (page 2 s/d terakhir) secara paralel
-        const pagePromises = [];
-        for (let page = 2; page <= lastPage; page++) {
-          pagePromises.push(
-            fetch(
-              `${process.env.NEXT_PUBLIC_GITHUB_API_BASE_URL}/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator&page=${page}`,
-              {
-                headers,
-                signal: controller.signal,
-              },
-            ).then((res) => {
-              if (!res.ok) throw new Error(`Error pada page ${page}`);
-              return res.json();
-            }),
-          );
-        }
-
-        const remainingPages = await Promise.all(pagePromises);
-
-        // 4. Gabungkan semuanya jadi 1 array di state
-        setRepos([firstPageData, ...remainingPages].flat());
+        setRepos(await response.json());
       } catch (err) {
-        if (err instanceof Error) {
-          if (err.name !== 'AbortError') {
-            setError(err.message);
-          }
+        if (err instanceof Error && err.name !== 'AbortError') {
+          setError(err.message);
         }
       } finally {
         setLoading(false);
@@ -147,42 +57,68 @@ const Repos = () => {
     return () => controller.abort();
   }, []);
 
-  const selectedProjects: Repo[] = repos
-    .filter((repo) => repo.id in selectedRepos)
-    .map((repo) => ({ ...repo, ...selectedRepos[repo.id] }));
+  useEffect(() => {
+    async function logAllRepositoryIds() {
+      try {
+        const response = await fetch('/api/github/repos/all');
 
-  return loading
-    ? null
-    : error
-      ? 'Error'
-      : selectedProjects.map((project, i: number) => {
-          const projectStarted = formatDate(new Date(project.date.started));
-          const projectEnded = project.isOnGoing
-            ? 'Present'
-            : formatDate(new Date(project.date.ended));
-          return (
-            <div key={i} className='grid md:grid-cols-3 gap-6 md:gap-8 mx-auto'>
-              <div className='md:text-right'>
-                <h3 className='text-lg font-semibold'>{project.displayName}</h3>
-                <p className='text-gray-400 max-w-xl'>
-                  {project.category},{' '}
-                  {projectStarted === projectEnded
-                    ? projectStarted
-                    : `${projectStarted} - ${projectEnded}`}
-                </p>
-              </div>
-              <div>
-                <div className='aspect-video bg-white' />
-              </div>
-              <div>
-                <p>
-                  {project.description ??
-                    'Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt asperiores vel, inventore eum assumenda, optio eius, voluptatum debitis quo minus dignissimos dolore! Et nesciunt mollitia, quidem impedit quisquam assumenda ex.'}
-                </p>
-              </div>
-            </div>
-          );
-        });
+        if (!response.ok) {
+          throw new Error(`Error ${response.status}`);
+        }
+
+        const repositories = await response.json();
+        console.table(
+          repositories.map(
+            (repo: { id: number; name: string; private: boolean }) => ({
+              id: repo.id,
+              name: repo.name,
+              private: repo.private,
+            }),
+          ),
+        );
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    logAllRepositoryIds();
+  }, []);
+
+  console.log(repos);
+
+  if (loading) return null;
+  if (error) return <p className='text-center text-red-400'>{error}</p>;
+
+  return repos.map((project) => {
+    const projectDateRange = formatDateRange(
+      project.date.started,
+      project.date.ended,
+      project.isOnGoing,
+    );
+
+    return (
+      <div
+        key={project.id}
+        className='grid md:grid-cols-3 gap-6 md:gap-8 mx-auto'
+      >
+        <div className='md:text-right'>
+          <h3 className='text-lg font-semibold'>{project.displayName}</h3>
+          <p className='text-gray-400 max-w-xl'>
+            {project.category}, {projectDateRange}
+          </p>
+        </div>
+        <div>
+          <div className='aspect-video bg-white' />
+        </div>
+        <div>
+          <p>
+            {project.description ??
+              'Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt asperiores vel, inventore eum assumenda, optio eius, voluptatum debitis quo minus dignissimos dolore! Et nesciunt mollitia, quidem impedit quisquam assumenda ex.'}
+          </p>
+        </div>
+      </div>
+    );
+  });
 };
 
 export default Projects;
