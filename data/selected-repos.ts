@@ -31,84 +31,84 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
       ended: '2026-04',
     },
   },
-  // 1048117163: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
-  // 958647502: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
-  // 998141063: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
-  // 943628455: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
-  // 806857534: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
-  // 844121154: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
-  // 804138818: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
-  // 791233266: {
-  //   displayName: '',
-  //   category: 'Web app',
-  //   videoSrc: '',
-  //   isOnGoing: false,
-  //   date: {
-  //     started: '00-00-0000',
-  //     ended: '00-00-0000',
-  //   },
-  // },
+  1048117163: {
+    displayName: 'Space Cleaner',
+    category: 'Web game',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2025-09',
+      ended: '2025-09',
+    },
+  },
+  958647502: {
+    displayName: 'Banyu Service',
+    category: 'Web page',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2025-04',
+      ended: '2025-04',
+    },
+  },
+  998141063: {
+    displayName: 'Open Music API V2',
+    category: 'Api',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2025-04',
+      ended: '2025-06',
+    },
+  },
+  943628455: {
+    displayName: 'Budgetin',
+    category: 'Web app',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2025-03',
+      ended: '2025-04',
+    },
+  },
+  806857534: {
+    displayName: 'Uynab AI',
+    category: 'Web app',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2024-05',
+      ended: '2024-06',
+    },
+  },
+  844121154: {
+    displayName: 'Gerakan Sekolah Sehat',
+    category: 'Web page',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2024-08',
+      ended: '2024-08',
+    },
+  },
+  804138818: {
+    displayName: 'Uynab Anime List V2',
+    category: 'Web app',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2024-05',
+      ended: '2024-06',
+    },
+  },
+  791233266: {
+    displayName: 'Birthday Game',
+    category: 'Web game',
+    videoSrc: '',
+    isOnGoing: false,
+    date: {
+      started: '2024-04',
+      ended: '2024-04',
+    },
+  },
 };
