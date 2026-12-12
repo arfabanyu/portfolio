@@ -2,13 +2,14 @@ import { Button } from '@/components/ui/button';
 import { socialMediaData } from '@/data/social-media';
 import { cn } from '@/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
 const Footer = () => {
   return (
     <footer
-      className='relative h-screen grid place-content-end bg-slate-950 pt-24 overflow-hidden isolate bg-linear-to-b from-slate-950 via-25% via-sky-500 to-sky-300  text-sky-950'
+      className='h-screen flex flex-col bg-slate-950 pt-24 overflow-hidden isolate bg-linear-to-b from-slate-950 via-25% via-sky-500 to-sky-300  text-sky-950'
       id='footer'
     >
-      <div className='container pb-24 md:pb-0 z-10'>
+      <div className='flex items-end md:items-center flex-1 min-h-0 container pb-24 md:pb-0 z-10'>
         <div className='grid grid-cols-2 md:grid-cols-1 w-fit mx-auto '>
           <p className='text-7xl md:text-9xl text-sky-50 font-display'>
             Let&apos;s Talk
@@ -45,10 +46,14 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className='relative w-full rounded-t-2xl -z-10'>
-        <h3 className='font-display text-[clamp(2rem,31vw,100rem)] leading-[clamp(2rem,40vw,25rem)] text-center mx-auto select-none'>
-          Banyu
-        </h3>
+      <div className='relative w-full aspect-15462/3549 shrink-0 rounded-t-2xl -z-10 '>
+        <Image
+          src={'/footer/Banyu_text.png'}
+          alt={'Banyu'}
+          fill
+          sizes='100vw'
+          className='object-contain px-6 md:px-8'
+        />
       </div>
 
       <p className='container text-sm text-center py-6'>
