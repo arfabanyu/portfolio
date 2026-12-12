@@ -99,7 +99,7 @@ const Repos = () => {
     return (
       <div
         key={project.id}
-        className='grid md:grid-cols-[0.5fr_1.5fr_1fr] gap-6 md:gap-8 mx-auto w-full'
+        className='grid md:grid-cols-[0.7fr_1.3fr_1fr] gap-6 md:gap-8 mx-auto w-full'
       >
         <div className='md:text-right'>
           <h3 className='text-lg font-semibold'>{project.displayName}</h3>

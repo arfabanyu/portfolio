@@ -104,7 +104,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
   791233266: {
     displayName: 'Birthday Game',
     category: 'Web game',
-    videoSrc: '',
+    videoSrc: '/projects/791233266/video.mp4',
     isOnGoing: false,
     date: {
       started: '2024-04',
