@@ -14,6 +14,7 @@ export type ModifiedRepo = {
   displayName: string;
   category: string;
   videoSrc: string;
+  thumbnailSrc: string;
   isOnGoing: boolean;
   date: {
     // MM-DD-YYYY

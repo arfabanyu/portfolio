@@ -108,7 +108,16 @@ const Repos = () => {
           </p>
         </div>
         <div>
-          <div className='aspect-video bg-white' />
+          <video
+            src={project.videoSrc}
+            autoPlay
+            muted
+            playsInline
+            loop
+            poster={project.thumbnailSrc}
+            preload='metadata'
+            className='rounded'
+          />
         </div>
         <div>
           <p>

@@ -5,6 +5,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Studemon',
     category: 'Web app',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: true,
     date: {
       started: '2025-07',
@@ -15,6 +16,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Re:lele',
     category: 'Game web',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2026-11',
@@ -25,6 +27,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Belajr: Cari Partner Belajar',
     category: 'Mobile app',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2026-02',
@@ -35,6 +38,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Space Cleaner',
     category: 'Web game',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2025-09',
@@ -45,6 +49,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Banyu Service',
     category: 'Web page',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2025-04',
@@ -55,6 +60,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Open Music API V2',
     category: 'Api',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2025-04',
@@ -65,6 +71,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Budgetin',
     category: 'Web app',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2025-03',
@@ -75,6 +82,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Uynab AI',
     category: 'Web app',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2024-05',
@@ -85,6 +93,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Gerakan Sekolah Sehat',
     category: 'Web page',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2024-08',
@@ -95,6 +104,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Uynab Anime List V2',
     category: 'Web app',
     videoSrc: '',
+    thumbnailSrc: '/projects//thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2024-05',
@@ -105,6 +115,7 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
     displayName: 'Birthday Game',
     category: 'Web game',
     videoSrc: '/projects/791233266/video.mp4',
+    thumbnailSrc: '/projects/791233266/thumbnail.png',
     isOnGoing: false,
     date: {
       started: '2024-04',
