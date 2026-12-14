@@ -1,10 +1,10 @@
-import { selectedRepos } from '@/data/selected-repos';
+import { getAllRepos, getSelectedRepos } from '@/lib/github';
 import { formatDateRange } from '@/lib/utils';
-import { Repo } from '@/types/repo.types';
 import { ChevronDown } from 'lucide-react';
 
 export default async function Projects() {
   const repos = await getSelectedRepos();
+  // console.table(await getAllRepos());
   return (
     <section className='bg-slate-950 text-sky-100 pb-24' id='projects'>
       <div className='container space-y-10'>
@@ -43,6 +43,7 @@ export default async function Projects() {
                   {project.videoSrc ? (
                     <video
                       src={project.videoSrc}
+                      autoPlay
                       muted
                       playsInline
                       loop
@@ -62,38 +63,5 @@ export default async function Projects() {
         </div>
       </div>
     </section>
-  );
-}
-
-async function getSelectedRepos(): Promise<Repo[]> {
-  const token = process.env.GITHUB_PERSONAL_ACCESS_TOKEN;
-
-  if (!token) {
-    throw new Error('GITHUB_PERSONAL_ACCESS_TOKEN belum disetel');
-  }
-
-  return Promise.all(
-    Object.entries(selectedRepos).map(async ([repoId, project]) => {
-      const response = await fetch(
-        `https://api.github.com/repositories/${repoId}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
-          },
-          next: {
-            revalidate: 3600,
-          },
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error(`Gagal mengambil repository ${repoId}`);
-      }
-
-      const repo = await response.json();
-
-      return { ...repo, ...project } as Repo;
-    }),
   );
 }
