@@ -19,7 +19,7 @@ export function getRepos() {
       'https://api.github.com/users/arfabanyu/repos?per_page=100&sort=pushed&visibility=public',
       {
         headers: {
-          Authorization: `Bearer ${process.env.NEXT_PUBLIC_GITHUB_PERSONAL_ACCESS_TOKEN}`,
+          Authorization: `Bearer ${process.env.GITHUB_PERSONAL_ACCESS_TOKEN}`,
           Accept: 'application/vnd.github+json',
         },
       },

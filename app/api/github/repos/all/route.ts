@@ -1,5 +1,5 @@
 export async function GET() {
-  const token = process.env.NEXT_PUBLIC_GITHUB_PERSONAL_ACCESS_TOKEN;
+  const token = process.env.GITHUB_PERSONAL_ACCESS_TOKEN;
 
   if (!token) {
     return Response.json(
