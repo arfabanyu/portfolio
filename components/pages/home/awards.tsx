@@ -28,7 +28,7 @@ const AwardsSection = () => {
                       ))}
                   </p>
                   <Separator orientation='vertical' />
-                  <div className=''>
+                  <div>
                     <p className='text-sky-500'>{achievement.title}</p>
                     <p className='md:text-2xl'>{achievement.event}</p>
                   </div>

@@ -6,8 +6,10 @@ export type Experience = {
 
   type: 'internship' | 'employment' | 'organization';
   location?: string;
-
-  startDate: string;
-  endDate: string | null;
+  isOnGoing: boolean;
+  date: {
+    started: string;
+    ended: string;
+  };
   description: string;
 };

@@ -8,8 +8,9 @@ import TimelineDot from '@mui/lab/TimelineDot';
 import TimelineOppositeContent, {
   timelineOppositeContentClasses,
 } from '@mui/lab/TimelineOppositeContent';
-import { cn, formatDate } from '@/lib/utils';
+import { cn, formatDateRange } from '@/lib/utils';
 import { experiences } from '@/data/experiences';
+import { Separator } from '@/components/ui/separator';
 
 const Experience = () => {
   return (
@@ -35,10 +36,14 @@ const Experience = () => {
                   m: 'auto 0',
                   pl: '0',
                 }}
+                className='hidden md:block'
               >
                 <p className='text-sm text-muted-foreground'>
-                  {formatDate(new Date(exp.startDate))} <br />
-                  {exp.endDate ? formatDate(new Date(exp.endDate)) : 'Present'}
+                  {formatDateRange(
+                    exp.date.started,
+                    exp.date.ended,
+                    exp.isOnGoing,
+                  )}
                 </p>
               </TimelineOppositeContent>
               <TimelineSeparator>
@@ -52,20 +57,26 @@ const Experience = () => {
                   pt: i === 0 ? '2rem' : '0',
                   pb: '0',
                   m: 'auto 0',
-                  mt: '-1px',
                 }}
               >
                 <div
                   className={cn(
-                    'flex w-full items-center col-start-2 border-y p-6 md:p-8 space-y-2',
+                    'flex max-w-3xl p-6 md:p-8 gap-6 md:gap-8 border-b-[0.5px]',
+                    i === 0 && 'border-t',
                   )}
                 >
-                  <div className='text-nowrap'></div>
                   <div className='w-full'>
-                    <a href={exp.organizationUrl} className='md:text-2xl'>
+                    <p className='text-xs text-nowrap text-muted-foreground md:hidden'>
+                      {formatDateRange(
+                        exp.date.started,
+                        exp.date.ended,
+                        exp.isOnGoing,
+                      )}
+                    </p>
+                    <p className='md:text-2xl font-norma'>{exp.role}</p>
+                    <a href={exp.organizationUrl} className='text-xs md:text-base text-sky-500 block'>
                       {exp.organization}
                     </a>
-                    <p className='text-sky-500'>{exp.role}</p>
                   </div>
                 </div>
               </TimelineContent>
@@ -77,6 +88,7 @@ const Experience = () => {
                 m: 'auto 0',
                 pl: '0',
               }}
+              className='hidden md:block'
             >
               <p className='text-sm text-muted-foreground'>
                 <span className='hidden md:inline'>coming</span> soon
@@ -92,7 +104,7 @@ const Experience = () => {
                 pr: '0',
                 m: 'auto 0',
               }}
-            ></TimelineContent>
+            ><p className='text-sm text-muted-foreground md:hidden'>coming soon</p></TimelineContent>
           </TimelineItem>
         </Timeline>
       </div>
