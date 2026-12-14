@@ -72,3 +72,6 @@ export const formatDateRange = (
 
   return `${startMonth} ${startYear} - ${endMonth} ${endYear}`;
 };
+
+export const getVideoSrc = (id: number) => `/projects/${id}/video.mp4`;
+export const getThumbnailSrc = (id: number) => `/projects/${id}/thumbnail.png`;
