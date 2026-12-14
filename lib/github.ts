@@ -7,9 +7,16 @@ export async function getSelectedRepos(): Promise<Repo[]> {
   if (!token) {
     throw new Error('GITHUB_PERSONAL_ACCESS_TOKEN belum disetel');
   }
+  const sortedRepos = Object.entries(selectedRepos).sort(([, a], [, b]) => {
+    if (a.isOnGoing !== b.isOnGoing) {
+      return a.isOnGoing ? -1 : 1;
+    }
+
+    return b.date.started.localeCompare(a.date.started);
+  });
 
   return Promise.all(
-    Object.entries(selectedRepos).map(async ([repoId, project]) => {
+    sortedRepos.map(async ([repoId, project]) => {
       const response = await fetch(
         `https://api.github.com/repositories/${repoId}`,
         {
