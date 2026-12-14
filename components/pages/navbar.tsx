@@ -1,15 +1,35 @@
 'use client';
+
 import { Button } from '@/components/ui/button';
 import { navbarLinks } from '@/data/navbar';
 import { cn } from '@/lib/utils';
 import { useLenis } from 'lenis/react';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 const Navbar = () => {
   const [scrollY, setScrollY] = useState(0);
+  const lenis = useLenis();
 
-  useLenis((lenis) => setScrollY(lenis.scroll));
+  useLenis((instance) => {
+    setScrollY(instance.scroll);
+  });
+
+  const scrollToSection = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    event.preventDefault();
+
+    const hash = href.substring(href.indexOf('#'));
+
+    lenis?.scrollTo(hash, {
+      // offset: -80,
+      duration: 1.2,
+    });
+
+    window.history.pushState(null, '', href);
+  };
 
   return (
     <div
@@ -20,17 +40,19 @@ const Navbar = () => {
         scrollY > 50 && 'bg-sky-900/75 backdrop-blur border-sky-900 text-white',
       )}
     >
-      <div className={cn('flex gap-1 md:gap-3', 'max-w-7xl w-fit', 'mx-auto')}>
-        {navbarLinks.map((link, i) => {
-          return (
-            <Link key={'navbar-link-' + i} href={link.href}>
-              <Button variant={'ghost'} className='hover:bg-sky-950/50'>
-                <span className='hidden md:inline'>{link.text}</span>
-                <link.icon className='md:hidden' />
-              </Button>
-            </Link>
-          );
-        })}
+      <div className='flex gap-1 md:gap-3 max-w-7xl w-fit mx-auto'>
+        {navbarLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={(event) => scrollToSection(event, link.href)}
+          >
+            <Button variant='ghost' className='hover:bg-sky-950/50'>
+              <span className='hidden md:inline'>{link.text}</span>
+              <link.icon className='md:hidden' />
+            </Button>
+          </Link>
+        ))}
       </div>
     </div>
   );

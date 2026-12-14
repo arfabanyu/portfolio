@@ -12,7 +12,7 @@ const AboutSection = () => {
   return (
     <div className='bg-slate-950 text-sky-100 py-24' id='about'>
       <div className='container '>
-        <h2 className='text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10 font-display my-auto '>
+        <h2 className='text-[clamp(3.5rem,10vw,10rem)] leading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10 font-display my-auto '>
           <span>a</span>
           <span>b</span>
           <span>o</span>

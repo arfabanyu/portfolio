@@ -6,7 +6,7 @@ const AwardsSection = () => {
   return (
     <section className='bg-slate-950 text-sky-100 py-24' id='awards'>
       <div className='container'>
-        <h2 className='font-bold font-display text-[clamp(3.5rem,10vw,10rem)] lading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10'>
+        <h2 className='font-bold font-display text-[clamp(3.5rem,10vw,10rem)] leading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10'>
           <span className='md:hidden'>awards</span>
           <span className='hidden md:block'>achievements</span>
         </h2>

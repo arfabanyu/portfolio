@@ -27,7 +27,7 @@ export const navbarLinks = [
     icon: Astroid
   },
   {
-    href: '/#contact',
+    href: '/#footer',
     text: 'Contact',
     icon: PhoneCall
   },
