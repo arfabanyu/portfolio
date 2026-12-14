@@ -9,8 +9,6 @@ const AboutSection = () => {
     { src: '/about/banyu-5.jpeg', alt: 'Banyu-5' },
   ];
 
-  const bornIn = new Date(2008, 12, 4);
-  const now = new Date();
   return (
     <div className='bg-slate-950 text-sky-100 py-24' id='about'>
       <div className='container '>
@@ -31,6 +29,7 @@ const AboutSection = () => {
                 src={photos[0].src}
                 alt={photos[0].alt}
                 fill
+                loading='lazy'
                 sizes='(max-width: 768px) 100vw, 50vw'
                 className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
               />
@@ -43,6 +42,7 @@ const AboutSection = () => {
                   src={photos[1].src}
                   alt={photos[1].alt}
                   fill
+                  loading='lazy'
                   sizes='(max-width: 768px) 60vw, 35vw'
                   className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
                 />
@@ -56,6 +56,7 @@ const AboutSection = () => {
                     src={photos[2].src}
                     alt={photos[2].alt}
                     fill
+                    loading='lazy'
                     sizes='(max-width: 768px) 38vw, 20vw'
                     className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
                   />
@@ -68,6 +69,7 @@ const AboutSection = () => {
                       src={photos[3].src}
                       alt={photos[3].alt}
                       fill
+                      loading='lazy'
                       sizes='(max-width: 768px) 19vw, 10vw'
                       className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-allobject-top'
                     />
@@ -78,6 +80,7 @@ const AboutSection = () => {
                       src={photos[4].src}
                       alt={photos[4].alt}
                       fill
+                      loading='lazy'
                       sizes='(max-width: 768px) 19vw, 10vw'
                       className='object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all'
                     />

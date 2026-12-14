@@ -11,9 +11,9 @@ const Footer = () => {
     >
       <div className='flex items-end md:items-center flex-1 min-h-0 container pb-24 md:pb-0 z-10'>
         <div className='grid grid-cols-2 md:grid-cols-1 w-fit mx-auto '>
-          <p className='text-7xl md:text-9xl text-sky-50 font-display'>
+          <h2 className='text-7xl md:text-9xl text-sky-50 font-display'>
             Let&apos;s Talk
-          </p>
+          </h2>
           <div className='grid w-full md:px-8 mt-4 h-fit justify-end md:justify-center'>
             <div
               className={cn(
