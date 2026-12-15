@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react';
 
 export default async function Projects() {
   const repos = await getSelectedRepos();
+  // console.table(repos);
   // console.table(await getAllRepos());
   return (
     <section className='bg-slate-950 text-sky-100 pb-24' id='projects'>

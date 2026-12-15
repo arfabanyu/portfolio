@@ -68,11 +68,11 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
       ended: '2025-06',
     },
   },
-  943628455: {
+  952961007: {
     displayName: 'Budgetin',
     category: 'Web app',
-    videoSrc: getVideoSrc(943628455),
-    thumbnailSrc: getThumbnailSrc(943628455),
+    videoSrc: getVideoSrc(952961007),
+    thumbnailSrc: getThumbnailSrc(952961007),
     isOnGoing: false,
     date: {
       started: '2025-03',
