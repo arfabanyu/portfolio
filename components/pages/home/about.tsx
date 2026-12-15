@@ -23,7 +23,7 @@ const AboutSection = () => {
           <span>e</span>
         </h2>
         <div className='flex flex-col md:flex-row gap-6 md:gap-8'>
-          <div className='grid grid-cols-2 gap-3 overflow-hidden md:h-112 aspect-square w-full'>
+          <div className='grid grid-cols-2 gap-3 overflow-hidden md:h-120 aspect-square w-full'>
             <div className='relative'>
               <Image
                 src={photos[0].src}
@@ -92,7 +92,7 @@ const AboutSection = () => {
             {/* Foto bawah */}
           </div>
           <div className='w-full h-fit'>
-            <div className='space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide text-muted-foreground text-justify'>
+            <div className='space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide text-muted-foreground text-justify leading-relaxed'>
               <p>
                 I&apos;m a Software Engineering student at SMK Negeri 1 Jakarta,
                 based in Jakarta, Indonesia. I enjoy building software,

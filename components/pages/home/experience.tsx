@@ -104,7 +104,7 @@ const Experience = () => {
                 pr: '0',
                 m: 'auto 0',
               }}
-            ><p className='text-sm text-muted-foreground md:hidden'>coming soon</p></TimelineContent>
+            ><p className='text-sm text-muted-foreground md:hidden ml-6'>coming soon</p></TimelineContent>
           </TimelineItem>
         </Timeline>
       </div>
