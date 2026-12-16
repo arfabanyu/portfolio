@@ -30,7 +30,7 @@ export default async function Projects() {
               return (
                 <article
                   key={project.id}
-                  className='grid md:grid-cols-[0.7fr_1.3fr_1fr] gap-6 md:gap-8'
+                  className='grid md:grid-cols-[0.7fr_1.3fr_1fr] gap-4 md:gap-8'
                 >
                   <div className='md:text-right'>
                     <h3 className='text-lg font-semibold'>

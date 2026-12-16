@@ -92,7 +92,7 @@ const AboutSection = () => {
             {/* Foto bawah */}
           </div>
           <div className='w-full h-fit'>
-            <div className='space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide text-muted-foreground text-justify leading-relaxed'>
+            <div className='space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide  text-justify leading-relaxed'>
               <p>
                 I&apos;m a Software Engineering student at SMK Negeri 1 Jakarta,
                 based in Jakarta, Indonesia. I enjoy building software,

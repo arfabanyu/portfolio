@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { socialMediaData } from '@/data/social-media';
 import { cn } from '@/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 
 const HeroSection = () => {
   return (
@@ -25,12 +26,9 @@ const HeroSection = () => {
         </div>
         <div className='grid md:grid-cols-3 gap-y-4 md:gap-y-6 gap-x-16 font-body'>
           <p>
-            I am a Jakarta-based software developer focused on building
-            functional, thoughtful web applications.
-          </p>
-          <p>
-            Driven by curiosity, I explore software engineering,
-            problem-solving, and the ideas behind the things I build.
+            Jakarta-based software developer who&apos;s been building Studemon,
+            a student platform used by 1,600+ students and 120+ teachers at my
+            school.
           </p>
           <div
             className={cn(
@@ -51,13 +49,15 @@ const HeroSection = () => {
                     variant={'link'}
                     className={'font-body px-0 h-fit text-sky-950 text-lg'}
                   >
-                    {/* <item.icon /> */}
                     {item.text} <ArrowUpRight />
                   </Button>
                 </a>
               );
             })}
           </div>
+          {/* <a href=''>
+            <Button size={'lg'} className={'bg-orange-500'}>Download CV</Button>{' '}
+          </a> */}
         </div>
       </div>
     </section>

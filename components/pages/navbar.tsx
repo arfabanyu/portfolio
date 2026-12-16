@@ -5,7 +5,7 @@ import { navbarLinks } from '@/data/navbar';
 import { cn } from '@/lib/utils';
 import { useLenis } from 'lenis/react';
 import Link from 'next/link';
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 
 const Navbar = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -24,7 +24,6 @@ const Navbar = () => {
     const hash = href.substring(href.indexOf('#'));
 
     lenis?.scrollTo(hash, {
-      // offset: -80,
       duration: 1.2,
     });
 
