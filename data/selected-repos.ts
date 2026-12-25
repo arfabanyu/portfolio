@@ -24,19 +24,19 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
       ended: '2026-11',
     },
   },
-  1167142877: {
-    displayName: 'Belajr: Cari Partner Belajar',
-    category: 'Mobile app',
-    videoSrc: getVideoSrc(1167142877),
-    thumbnailSrc: getThumbnailSrc(1167142877),
-    isOnGoing: false,
-    date: {
-      started: '2026-02',
-      ended: '2026-04',
-    },
-  },
+  // 1167142877: {
+  //   displayName: 'Belajr: Cari Partner Belajar',
+  //   category: 'Mobile app',
+  //   videoSrc: getVideoSrc(1167142877),
+  //   thumbnailSrc: getThumbnailSrc(1167142877),
+  //   isOnGoing: false,
+  //   date: {
+  //     started: '2026-02',
+  //     ended: '2026-04',
+  //   },
+  // },
   1048117163: {
-    displayName: 'Space Cleaner',
+    displayName: 'Potator',
     category: 'Web game',
     videoSrc: getVideoSrc(1048117163),
     thumbnailSrc: getThumbnailSrc(1048117163),
@@ -57,28 +57,28 @@ export const selectedRepos: Record<number, ModifiedRepo> = {
       ended: '2025-04',
     },
   },
-  998141063: {
-    displayName: 'Open Music API V2',
-    category: 'Api',
-    videoSrc: getVideoSrc(998141063),
-    thumbnailSrc: getThumbnailSrc(998141063),
-    isOnGoing: false,
-    date: {
-      started: '2025-04',
-      ended: '2025-06',
-    },
-  },
-  952961007: {
-    displayName: 'Budgetin',
-    category: 'Web app',
-    videoSrc: getVideoSrc(952961007),
-    thumbnailSrc: getThumbnailSrc(952961007),
-    isOnGoing: false,
-    date: {
-      started: '2025-03',
-      ended: '2025-04',
-    },
-  },
+  // 998141063: {
+  //   displayName: 'Open Music API V2',
+  //   category: 'Api',
+  //   videoSrc: getVideoSrc(998141063),
+  //   thumbnailSrc: getThumbnailSrc(998141063),
+  //   isOnGoing: false,
+  //   date: {
+  //     started: '2025-04',
+  //     ended: '2025-06',
+  //   },
+  // },
+  // 952961007: {
+  //   displayName: 'Budgetin',
+  //   category: 'Web app',
+  //   videoSrc: getVideoSrc(952961007),
+  //   thumbnailSrc: getThumbnailSrc(952961007),
+  //   isOnGoing: false,
+  //   date: {
+  //     started: '2025-03',
+  //     ended: '2025-04',
+  //   },
+  // },
   806857534: {
     displayName: 'Uynab AI',
     category: 'Web app',
